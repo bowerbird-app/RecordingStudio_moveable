@@ -1,5 +1,9 @@
 # Migration notes
 
+## Moveable 6.2.0
+
+Dependency-only bump. There is no Moveable migration. Development and the dummy pin current Recording Studio and FlatPack tags. Published runtime ranges are unchanged. The HTTP move action and `move_to!` are unchanged. `recording_studio_mcp` is still not a runtime dependency.
+
 ## Moveable 6.1.1
 
 Named MCP tools are per recordable type. There is no shared `move` tool.

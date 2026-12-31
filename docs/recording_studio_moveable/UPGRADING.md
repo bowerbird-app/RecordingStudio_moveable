@@ -1,5 +1,15 @@
 # Upgrading RecordingStudio Moveable
 
+## Upgrading to Moveable 6.2.0
+
+Moveable 6.2.0 keeps the 6.1 move API. There is no Moveable migration. Development and the dummy pin RecordingStudio `v7.17.0` (`~> 7.17`), Accessible `v0.71.0` (`~> 0.71`), Trashable `v1.3.4` (`~> 1.3`), Metrics `v0.12.0` (`~> 0.12`), Icons `v0.6.0` (`~> 0.6`), FlatPack `v0.5.42` (`~> 0.5`), and dummy Internationalization `v0.4.0` (`~> 0.4`). The dummy also pins Logs `v0.9.0`, API `v1.33.0`, Admin `v2.34.1`, Orderable `v0.12.4`, Cache `v0.11.0`, Attachable `v0.49.2`, Site Settings `v0.7.1`, Oauth `v0.30.0`, and MCP `v0.58.0`. The published ranges stay RecordingStudio `>= 7.0`, `< 8.0`, Accessible `>= 0.44.0`, `< 1.0`, and FlatPack `>= 0.1.331`. Runtime of the published gem is unchanged.
+
+Hosts MUST run the Recording Studio 7.4, 7.5 and 7.7 migrations if they have not. This dummy does not copy those three.
+
+```ruby
+gem "recording_studio_moveable", "~> 6.2"
+```
+
 ## Upgrading to Moveable 6.1.1
 
 Moveable 6.1.1 keeps the 6.1 move API. There is no migration.
