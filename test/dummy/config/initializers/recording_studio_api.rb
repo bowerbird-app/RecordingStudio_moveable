@@ -1,8 +1,9 @@
 # frozen_string_literal: true
 
-# The dummy provisions public API clients without an Admin API ACL.
+# API 1.26 requires root_type on the public API. Boot raises when it is blank.
+# api_management_authorization_required was removed in API 1.26.
 RecordingStudioApi.configure do |config|
-  config.api_management_authorization_required = false
+  config.root_type = "Workspace"
 end
 
 RecordingStudioApi.register_recordable_type_api(

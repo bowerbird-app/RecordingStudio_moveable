@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [6.2.0] - 2026-12-31
+
+### Changed
+- Development and the dummy pin RecordingStudio `v7.17.0` (`~> 7.17`), Accessible `v0.71.0` (`~> 0.71`), Trashable `v1.3.4` (`~> 1.3`), Metrics `v0.12.0` (`~> 0.12`), Icons `v0.6.0` (`~> 0.6`), and FlatPack `v0.5.42` (`~> 0.5`). The dummy pins Internationalization `v0.4.0` (`~> 0.4`), Logs `v0.9.0` (`~> 0.9`), API `v1.33.0` (`~> 1.33`), Admin `v2.34.1` (`~> 2.34`), Orderable `v0.12.4` (`~> 0.12`, required by Admin's git-only gemspec), Cache `v0.11.0` (`~> 0.11`), Attachable `v0.49.2` (`~> 0.49`), Site Settings `v0.7.1` (`~> 0.7`), Oauth `v0.30.0` (`~> 0.30`), and MCP `v0.58.0` (`~> 0.58`). Previously unconstrained dummy git pins for Internationalization, Site Settings, and Oauth now use `~> major.minor`. The dummy MCP pin is `~> 0.58` instead of `>= 0.45`, `~> 0.45`.
+- These are development and test pins. Published runtime ranges stay RecordingStudio `>= 7.0`, `< 8.0`, Accessible `>= 0.44.0`, `< 1.0`, Icons `>= 0.1.0`, FlatPack `>= 0.1.331`, and ViewComponent `>= 4.14`, `< 5`. `recording_studio_mcp` stays out of the gemspec. Runtime of the published gem is unchanged.
+
+### Upgrade Notes
+- No Moveable migration. The move HTTP action and `move_to!` are unchanged.
+- Hosts MUST run the Recording Studio 7.4, 7.5 and 7.7 migrations if they have not.
+- Hosts that load Recording Studio MCP should pin a current MCP tag. This gem still does not depend on `recording_studio_mcp`.
+- Dummy boot now sets Recording Studio API `root_type` to `Workspace` and no longer sets `api_management_authorization_required`, which API 1.26 removed. Dummy schema includes the Oauth tables that Oauth 0.30 appends.
+- Security: lockfile-only dependency updates (action_text-trix 2.1.21, bootsnap 1.27.1, brakeman 8.1.1, crass 1.0.10, image_processing 2.3.4, kamal 2.13.0, nokogiri 1.20.0, puma 8.2.1, rack 3.2.9, rdoc 8.2.0, simplecov 1.3.3, websocket-driver 0.9.2, websocket-extensions 0.3.0). Dummy `image_processing` constraint loosened from `~> 1.2` to `~> 2.0` so the patched 2.x line can install. `.ruby-version` is 3.3.14.
+
 ## [6.1.1] - 2026-11-23
 
 ### Added
@@ -293,7 +306,8 @@ Cloud Agent Builds match RecordingStudio_billing v0.9.13.
 - Comprehensive README and documentation
 - Basic test suite with Minitest
 
-[Unreleased]: https://github.com/bowerbird-app/RecordingStudio_moveable/compare/v6.1.1...HEAD
+[Unreleased]: https://github.com/bowerbird-app/RecordingStudio_moveable/compare/v6.2.0...HEAD
+[6.2.0]: https://github.com/bowerbird-app/RecordingStudio_moveable/compare/v6.1.1...v6.2.0
 [6.1.1]: https://github.com/bowerbird-app/RecordingStudio_moveable/compare/v6.1.0...v6.1.1
 [6.1.0]: https://github.com/bowerbird-app/RecordingStudio_moveable/compare/v6.0.3...v6.1.0
 [6.0.3]: https://github.com/bowerbird-app/RecordingStudio_moveable/compare/v6.0.2...v6.0.3

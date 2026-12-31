@@ -4,15 +4,18 @@ require "test_helper"
 
 class RecordingStudioMoveableTest < Minitest::Test
   def test_version_exists
-    assert_equal "6.1.1", ::RecordingStudioMoveable::VERSION
+    assert_equal "6.2.0", ::RecordingStudioMoveable::VERSION
 
     root = File.expand_path("..", __dir__)
     changelog = File.read(File.join(root, "CHANGELOG.md"))
+    assert_includes changelog, "## [6.2.0] - 2026-12-31"
     assert_includes changelog, "## [6.1.1] - 2026-11-23"
     assert_includes changelog, "## [6.1.0] - 2026-11-19"
     assert_includes changelog, "## [6.0.3] - 2026-11-18"
     assert_includes changelog,
-                    "[Unreleased]: https://github.com/bowerbird-app/RecordingStudio_moveable/compare/v6.1.1...HEAD"
+                    "[Unreleased]: https://github.com/bowerbird-app/RecordingStudio_moveable/compare/v6.2.0...HEAD"
+    assert_includes changelog,
+                    "[6.2.0]: https://github.com/bowerbird-app/RecordingStudio_moveable/compare/v6.1.1...v6.2.0"
     assert_includes changelog,
                     "[6.1.1]: https://github.com/bowerbird-app/RecordingStudio_moveable/compare/v6.1.0...v6.1.1"
     assert_includes changelog,
@@ -33,25 +36,35 @@ class RecordingStudioMoveableTest < Minitest::Test
 
     gemfile = File.read(File.join(root, "Gemfile"))
     dummy_gemfile = File.read(File.join(root, "test/dummy/Gemfile"))
-    %w[v7.8.0 v0.56.0 v1.2.3 v0.10.0 v0.5.0 v0.2.0].each do |tag|
+    %w[v7.17.0 v0.71.0 v1.3.4 v0.12.0 v0.6.0 v0.5.42].each do |tag|
       assert_includes gemfile, tag
       assert_includes dummy_gemfile, tag
     end
-    assert_includes dummy_gemfile, "v0.3.1"
-    assert_includes dummy_gemfile, "v1.21.3"
-    assert_includes dummy_gemfile, '"~> 1.21"'
-    assert_includes dummy_gemfile, "v0.45.2"
-    assert_includes dummy_gemfile, '">= 0.45", "~> 0.45"'
+    assert_includes dummy_gemfile, "v0.4.0"
+    assert_includes dummy_gemfile, "v1.33.0"
+    assert_includes dummy_gemfile, '"~> 1.33"'
+    assert_includes dummy_gemfile, "v0.58.0"
+    assert_includes dummy_gemfile, '"~> 0.58"'
     assert_includes dummy_gemfile, "v0.9.0"
+    assert_includes dummy_gemfile, "v2.34.1"
+    assert_includes dummy_gemfile, "v0.12.4"
+    assert_includes dummy_gemfile, '"~> 0.12"'
+    assert_includes dummy_gemfile, "v0.11.0"
+    assert_includes dummy_gemfile, "v0.49.2"
+    assert_includes dummy_gemfile, "v0.7.1"
+    assert_includes dummy_gemfile, "v0.30.0"
     assert_includes changelog, "previously skipped API and accessible-pages tests now run"
-    assert_includes gemfile, '"~> 7.8"'
-    assert_includes gemfile, '"~> 0.2"'
-    assert_includes gemfile, '"~> 0.56"'
+    assert_includes gemfile, '"~> 7.17"'
     assert_includes gemfile, '"~> 0.5"'
-    assert_includes gemfile, '"~> 0.10"'
-    assert_includes gemfile, '"~> 1.2"'
-    assert_includes dummy_gemfile, '"~> 7.8"'
-    assert_includes dummy_gemfile, '"~> 0.2"'
+    assert_includes gemfile, '"~> 0.71"'
+    assert_includes gemfile, '"~> 0.6"'
+    assert_includes gemfile, '"~> 0.12"'
+    assert_includes gemfile, '"~> 1.3"'
+    assert_includes dummy_gemfile, '"~> 7.17"'
+    assert_includes dummy_gemfile, '"~> 0.5"'
+    assert_includes dummy_gemfile, '"~> 0.4"'
+    assert_includes dummy_gemfile, '"~> 0.7"'
+    assert_includes dummy_gemfile, '"~> 0.30"'
   end
 
   def test_engine_exists
